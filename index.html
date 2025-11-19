@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>موقع تعليمي ذكي - بدون سيرفر</title>
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --accent:#1e88e5; --text:#222;
+    }
+    *{box-sizing:border-box;font-family: "Segoe UI", Roboto, "Noto Sans Arabic", system-ui;}
+    body{margin:0;background:var(--bg);color:var(--text);line-height:1.6}
+    header{background:linear-gradient(90deg,#ffffff, #eef6ff);padding:18px 20px;border-bottom:1px solid #e2e8f0}
+    .container{max-width:1100px;margin:18px auto;padding:0 16px;}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    nav{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    nav a{padding:8px 12px;background:#fff;border-radius:8px;text-decoration:none;color:var(--accent);border:1px solid #e6eefc;font-weight:600}
+    main{display:grid;grid-template-columns:1fr 380px;gap:18px;margin-top:18px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(17,24,39,0.04)}
+    h1,h2{margin:6px 0}
+    /* lesson area */
+    .lesson{padding:12px}
+    .lesson p{margin:12px 0}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    button{background:var(--accent);color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
+    button.ghost{background:#fff;color:var(--accent);border:1px solid #cfe5ff}
+    .small{font-size:14px;padding:6px 10px}
+    /* right column */
+    .side{position:sticky;top:20px}
+    .chat-window{height:320px;overflow:auto;padding:12px;border-radius:10px;border:1px solid #eef3fb;background:#fbfdff}
+    .msg{margin:8px 0;display:flex;gap:8px;align-items:flex-start}
+    .msg.user{justify-content:flex-end}
+    .bubble{max-width:78%;padding:10px 12px;border-radius:12px;background:#f1f8ff;border:1px solid #e2f0ff}
+    .bubble.user{background:#e9fbe9;border:1px solid #d4f3d4}
+    textarea{width:100%;min-height:60px;border-radius:8px;padding:10px;border:1px solid #e6eef8;resize:vertical}
+    .input-row{display:flex;gap:8px;margin-top:8px}
+    .meta{font-size:13px;color:#6b7280}
+    .quiz-list{display:flex;flex-direction:column;gap:10px}
+    .question{padding:10px;border-radius:8px;border:1px dashed #e6eef8;background:#fff}
+    footer{margin:30px 0 80px;color:#6b7280;font-size:14px;text-align:center}
+    /* responsive */
+    @media(max-width:980px){
+      main{grid-template-columns:1fr}
+      .side{position:relative;top:auto}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo">AI</div>
+        <div>
+          <div style="font-weight:800;font-size:18px">موقع تعليمي ذكي</div>
+          <div class="meta">منصة تعليمية بسيطة تعمل على GitHub Pages — HTML واحد فقط</div>
+        </div>
+      </div>
+      <nav style="margin-top:12px">
+        <a href="#home">الرئيسية</a>
+        <a href="#lessons">الدروس</a>
+        <a href="#quiz">الاختبارات</a>
+        <a href="#chat">دردشة ذكية</a>
+        <a href="#setup" class="ghost">إعدادات AI</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <main>
+      <!-- LEFT: content -->
+      <section class="card">
+        <div id="home">
+          <h1>مرحبًا بك في موقع تعليمي يعتمد على الذكاء الاصطناعي</h1>
+          <p>هذا الموقع مُصمَّم ليعمل بدون سيرفر — كل الشيفرة داخل ملف HTML واحد. يمكنك تحرير المحتوى التعليمي أدناه، ثم استخدام أدوات الذكاء الاصطناعي لشرح الدروس، إنشاء أسئلة، وتصحيح إجابات الطلاب.</p>
+        </div>
+
+        <hr/>
+
+        <div id="lessons" class="lesson">
+          <h2>درس نموذجي: مقدمة إلى الذكاء الاصطناعي</h2>
+
+          <p><strong>الهدف:</strong> تعريف الطالب بمفهوم الذكاء الاصطناعي وتطبيقاته الأساسية.</p>
+
+          <p><strong>المحتوى:</strong></p>
+          <p id="lesson-content">
+            الذكاء الاصطناعي (AI) هو فرع من علوم الحاسوب يهدف إلى إنشاء أنظمة تستطيع أداء مهام تتطلب ذكاءً بشريًا مثل التعلم، التعرف على الأنماط، اتخاذ القرار ومعالجة اللغة الطبيعية. من التطبيقات الشائعة: المساعدات الرقمية، تحليل البيانات، السيارات الذاتية القيادة، والتوصية بالمحتوى.
+          </p>
+
+          <div class="controls">
+            <button onclick="explainLesson()">اطلب شرح مبسّط</button>
+            <button class="ghost" onclick="generateQuizFromLesson()">إنشاء اختبار من الدرس</button>
+            <button onclick="summarizeLesson()">اختصر الدرس</button>
+            <button class="ghost" onclick="editLessonPrompt()">تعديل المحتوى</button>
+          </div>
+
+          <div id="auto-output" style="margin-top:14px"></div>
+        </div>
+
+        <hr/>
+
+        <div id="quiz" style="margin-top:12px">
+          <h2>قسم الاختبارات</h2>
+          <p>اضغطي "إنشاء اختبار" لاستخراج أسئلة من النص. يمكنك تعديل الأسئلة قبل الطباعة أو الاستخدام.</p>
+          <div id="quiz-area" class="quiz-list"></div>
+          <div style="margin-top:8px">
+            <button onclick="exportQuiz()">تحميل الاختبار (نص)</button>
+            <button class="ghost" onclick="clearQuiz()">مسح الأسئلة</button>
+          </div>
+        </div>
+
+        <hr/>
+
+        <div id="grader" style="margin-top:12px">
+          <h2>مصحح إجابات بسيط</h2>
+          <p>أدخلي إجابة الطالب وقارنيها بإجابة مرجعية.</p>
+          <label class="meta">الإجابة المرجعية (مثال):</label>
+          <textarea id="reference" placeholder="ضع إجابة مرجعية هنا">الذكاء الاصطناعي هو فرع من علوم الحاسوب يهدف إلى تصميم أنظمة قادرة على أداء مهام تتطلب ذكاءً بشريًا.</textarea>
+          <label class="meta">إجابة الطالب:</label>
+          <textarea id="student-answer" placeholder="ضع إجابة الطالب هنا"></textarea>
+          <div style="margin-top:8px">
+            <button onclick="gradeAnswer()">قيّم الإجابة</button>
+            <button class="ghost" onclick="clearGrader()">مسح</button>
+          </div>
+          <div id="grade-result" style="margin-top:10px"></div>
+        </div>
+
+        <footer>
+          صمّم بواسطة موقع تعليمي ذكي — ارفعي هذا الملف كـ <code>index.html</code> في المستودع على GitHub Pages لعرضه.
+        </footer>
+      </section>
+
+      <!-- RIGHT: sidebar (chat + settings) -->
+      <aside class="side">
+        <div class="card">
+          <h3 id="chat">دردشة ذكية</h3>
+          <div class="meta">تحدثي مع المساعد لشرح الدروس أو طلب أمثلة</div>
+          <div id="chat-window" class="chat-window" aria-live="polite"></div>
+
+          <div style="margin-top:8px">
+            <label class="meta">مفتاح OpenAI (اختياري):</label>
+            <div style="display:flex;gap:8px">
+              <input id="api-key" placeholder="ألصقي مفتاح OpenAI هنا" style="flex:1;padding:8px;border-radius:8px;border:1px solid #e6eef8"/>
+              <button onclick="saveKey()" class="small">حفظ</button>
+            </div>
+            <div style="margin-top:6px" class="meta">يمكنك تركه فارغًا لاستخدام نسخة محلية ذكية (بدون اتصال بـ OpenAI).</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <textarea id="user-input" placeholder="اسألي المساعد عن الدرس، اطلب مثال أو اختبار..."></textarea>
+            <div class="input-row">
+              <button onclick="sendMessage()">أرسل</button>
+              <button class="ghost" onclick="clearChat()">مسح الدردشة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>إعدادات AI</h3>
+          <div class="meta">بدون سيرفر — خيارات الأمان:</div>
+          <ul style="margin:10px 0 0 0;padding-left:18px">
+            <li>المفتاح يُخزن فقط في متصفحك (localStorage).</li>
+            <li>إن أردت مشاركة الموقع للطلاب: لا تضعي المفتاح في الكود العام.</li>
+            <li>يمكنك استخدام وظيفة fallback الذكية بدون مفتاح.</li>
+          </ul>
+          <div style="margin-top:10px">
+            <button onclick="showUsage()">كيفية الاستخدام</button>
+          </div>
+        </div>
+
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    /**********************
+     * تعليمات سريعة للمعلّم:
+     * - احفظي هذا الملف كـ index.html وارفعه إلى مستودعك GitHub Pages
+     * - لإستدعاء OpenAI من المتصفح: الصقي مفتاحك في الحقل أعلاه ثم اضغطي "حفظ".
+     * - لا تتركي مفتاحك في الكود المصدر المفتوح؛ استخدمي الحقل لتخزينه محليًا.
+     **********************/
+
+    // أدوات مساعدة بسيطة (نصية)
+    const chatWindow = document.getElementById('chat-window');
+
+    function appendMsg(text, who='assistant') {
+      const div = document.createElement('div');
+      div.className = 'msg ' + (who==='user' ? 'user' : '');
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble ' + (who==='user' ? 'user' : '');
+      bubble.innerText = text;
+      div.appendChild(bubble);
+      chatWindow.appendChild(div);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function clearChat(){ chatWindow.innerHTML=''; appendMsg('مرحبًا! أنا مساعدك التعليمي — اسألي عن الدرس أو اطلبِ تمرينًا.', 'assistant')}
+
+    // حفظ المفتاح في localStorage
+    function saveKey(){
+      const k = document.getElementById('api-key').value.trim();
+      if(!k){ localStorage.removeItem('OPENAI_KEY'); alert('تم مسح المفتاح (إن وُجد).'); return; }
+      localStorage.setItem('OPENAI_KEY', k);
+      alert('تم حفظ المفتاح في متصفحك (localStorage).');
+    }
+    // عند التحميل، اجلب المفتاح إذا موجود
+    (function init(){
+      const saved = localStorage.getItem('OPENAI_KEY');
+      if(saved) document.getElementById('api-key').value = saved;
+      clearChat();
+    })();
+
+    // إرسال رسالة: يحاول استخدام OpenAI إذا كان المفتاح موجودًا، وإلا يستخدم fallback
+    async function sendMessage(){
+      const text = document.getElementById('user-input').value.trim();
+      if(!text) return;
+      appendMsg(text, 'user');
+      document.getElementById('user-input').value='';
+      const key = localStorage.getItem('OPENAI_KEY');
+      if(key){
+        appendMsg('...جاري الاتصال بمزود الخدمة للحصول على جواب', 'assistant');
+        try{
+          const reply = await callOpenAI(text, key);
+          // حذف الرسالة الوسطى
+          // remove last assistant placeholder
+          const nodes = chatWindow.querySelectorAll('.msg .bubble');
+          nodes[nodes.length-1].innerText = reply;
+        }catch(err){
+          console.error(err);
+          // fallback if error
+          appendMsg('حدث خطأ أثناء الاتصال بواجهة AI، سيتم استخدام المساعد المحلي (fallback).', 'assistant');
+          appendMsg(fallbackAnswer(text), 'assistant');
+        }
+      } else {
+        appendMsg(fallbackAnswer(text), 'assistant');
+      }
+    }
+
+    // دالة للاتصال بـ OpenAI Chat Completions من المتصفح (تحتاج مفتاحًا صالحًا)
+    async function callOpenAI(userText, apiKey){
+      // ملاحظة أمان: اجعلي الطلب من المتصفح فقط إذا كنتِ مرتاحة لذلك.
+      // هذا يستخدم واجهة Chat Completions القياسية.
+      const payload = {
+        model: "gpt-4o-mini", // إذا أردتِ تغيير الموديل ضعي اسم الموديل هنا
+        messages: [
+          {role:'system', content: 'أنت مساعد تعليمي باللغة العربية: أجب باختصار ومفيد، وضع أمثلة عند الطلب.'},
+          {role:'user', content: userText}
+        ],
+        max_tokens: 600,
+        temperature: 0.2
+      };
+
+      const resp = await fetch('https://api.openai.com/v1/chat/completions', {
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json',
+          'Authorization':'Bearer ' + apiKey
+        },
+        body: JSON.stringify(payload)
+      });
+      if(!resp.ok){
+        const txt = await resp.text();
+        throw new Error('OpenAI error: ' + resp.status + ' ' + txt);
+      }
+      const data = await resp.json();
+      // استخراج النص من الاستجابة (حسب بنية ChatCompletions)
+      const answer = data.choices && data.choices[0] && (data.choices[0].message?.content || data.choices[0].text) || "لم أتلقَّ ردًا واضحًا.";
+      return answer.trim();
+    }
+
+    // Fallback بسيط إذا لم يتوفر مفتاح
+    function fallbackAnswer(text){
+      text = text.toLowerCase();
+      // بعض الإجابات النموذجية بحسب الكلمات المفتاحية
+      const rules = [
+        {k:['ما هو','ما هو الذكاء','عرف الذكاء'], r: 'الذكاء الاصطناعي هو فرع من علوم الحاسوب يهدف إلى بناء أنظمة تستطيع أداء مهام تتطلب ذكاءً بشريًا مثل التعلّم والتعرّف واتخاذ القرار.'},
+        {k:['أعطني مثال','مثال'], r:'مثال: مساعد صوتي مثل Siri أو نظام توصية الأفلام في منصات البث.'},
+        {k:['كيف اعمل اختبار','انشئ اختبار','اسئلة'], r:'أستطيع إنشاء أسئلة اختيار من متعدد من نص الدرس تلقائيًا — اضغطي على "إنشاء اختبار من الدرس".'},
+        {k:['صحح','تصحيح','قيم'], r:'يمكنك وضع الإجابة المرجعية وإجابة الطالب في قسم "مصحح إجابات بسيط" ثم اضغطي "قيّم الإجابة".'},
+        {k:['مرحبا','سلام','اهلا'], r:'أهلًا! كيف أساعدك اليوم؟ يمكنك طلب شرح للدرس، أو أمثلة، أو إنشاء اختبار.'}
+      ];
+      for(const rule of rules){
+        for(const kw of rule.k) if(text.includes(kw)) return rule.r;
+      }
+      // إجابة عامة إذا لم تتطابق القواعد
+      return 'هذا مساعد محلي بسيط: لم أعثر على إجابة جاهزة. جرّبي إعادة صياغة السؤال أو الصقّي مفتاح OpenAI في الإعدادات للحصول على إمكانات أقوى.';
+    }
+
+    // تعليمات مبسطة للمعلم
+    function showUsage(){
+      alert('طريقة الاستخدام:\n1. غيّري نص الدرس في قسم "الدروس".\n2. لاستخدام OpenAI: الصقي مفتاحك في الحقل ثم اضغطي حفظ.\n3. اضغطي "إنشاء اختبار" لصنع أسئلة أو استخدمي الدردشة لطلب شروحات وأمثلة.');
+    }
+
+    /*********** وظائف الدرس والاختبار ***********/
+    function explainLesson(){
+      const txt = document.getElementById('lesson-content').innerText;
+      // استعمل الدردشة: نرسل سؤال تلخيص/شرح
+      const q = 'اشرح المحتوى التالي بطريقة مبسطة للطلاب:\\n' + txt;
+      // إذا مفتاح متوفر، استعمل OpenAI مباشرة (إلا فاستخدم fallback)
+      const key = localStorage.getItem('OPENAI_KEY');
+      const out = document.getElementById('auto-output');
+      out.innerHTML = '<div class="meta">جاري توليد الشرح...</div>';
+      (async()=>{
+        if(key){
+          try{
+            const ans = await callOpenAI(q, key);
+            out.innerHTML = '<div style="white-space:pre-wrap;">' + ans + '</div>';
+          }catch(e){
+            out.innerHTML = '<div class="meta">حدث خطأ بالاتصال. عرض شرح محلي بديل:</div><div>' + fallbackExplain(txt) + '</div>';
+          }
+        } else {
+          out.innerHTML = '<div>' + fallbackExplain(txt) + '</div>';
+        }
+      })();
+    }
+
+    function summarizeLesson(){
+      const txt = document.getElementById('lesson-content').innerText;
+      const key = localStorage.getItem('OPENAI_KEY');
+      const out = document.getElementById('auto-output');
+      out.innerHTML = '<div class="meta">جاري توليد الملخّص...</div>';
+      (async()=>{
+        if(key){
+          try{
+            const ans = await callOpenAI('اختصر النص التالي في 3 نقاط رئيسية باللغة العربية:\\n' + txt, key);
+            out.innerHTML = '<div style="white-space:pre-wrap;">' + ans + '</div>';
+          }catch(e){
+            out.innerHTML = '<div>' + fallbackSummarize(txt) + '</div>';
+          }
+        } else {
+          out.innerHTML = '<div>' + fallbackSummarize(txt) + '</div>';
+        }
+      })();
+    }
+
+    function fallbackExplain(txt){
+      return 'شرح مبسّط:\\n- الذكاء الاصطناعي هو مجموعة تقنيات تساعد الحواسيب على التعلم واتخاذ القرارات.\\n- يستخدم في المساعدات الصوتية، التحليل، والسيارات الذاتية.\\n- يمكن تعليم الأنظمة عبر بيانات كبيرة لتتحسن مع الوقت.';
+    }
+    function fallbackSummarize(txt){
+      return '1) تعريف: AI = تقنيات تحاكي الذكاء البشري.\\n2) وظائف: التعلم، التعرّف، اتخاذ القرار.\\n3) أمثلة: مساعدات صوتية، توصية محتوى، سيارات ذاتية القيادة.';
+    }
+
+    // إنشاء اختبار تلقائي بسيط: نأخذ جمل من النص ونستخرج كلمة رئيسية كخيار صحيح + اختيارات خاطئة
+    function generateQuizFromLesson(){
+      const text = document.getElementById('lesson-content').innerText;
+      const sentences = text.split(/[.؟!]\s*/).filter(s=>s.trim().length>20);
+      const area = document.getElementById('quiz-area');
+      area.innerHTML = '';
+      const chosen = sentences.slice(0, Math.min(4, sentences.length)); // 4 أسئلة كحد افتراضي
+      chosen.forEach((s, idx)=>{
+        // اختيار كلمة رئيسية: نأخذ آخر اسم أو كلمة طويلة
+        const words = s.replace(/[،.؟()]/g,'').split(/\s+/).filter(w=>w.length>3);
+        const correct = words[ words.length>1 ? Math.floor(words.length/2) : 0 ] || words[0] || '...';
+        // صنع خيارات
+        const fake1 = 'النظام الخبير';
+        const fake2 = 'الخوارزمية التقليدية';
+        const fake3 = 'قاعدة بيانات';
+        const options = shuffleArray([correct, fake1, fake2, fake3]);
+        const qdiv = document.createElement('div');
+        qdiv.className='question';
+        qdiv.innerHTML = '<strong>سؤال '+(idx+1)+':</strong><div style="margin-top:6px;">'+escapeHtml(s)+'</div>';
+        options.forEach(opt=>{
+          const id = 'q'+idx+'_'+opt;
+          const radio = `<div style="margin-top:6px"><label><input type="radio" name="q${idx}" value="${escapeHtml(opt)}"> ${escapeHtml(opt)}</label></div>`;
+          qdiv.insertAdjacentHTML('beforeend', radio);
+        });
+        area.appendChild(qdiv);
+      });
+    }
+
+    function clearQuiz(){ document.getElementById('quiz-area').innerHTML=''; }
+
+    function exportQuiz(){
+      const area = document.getElementById('quiz-area');
+      if(!area.children.length){ alert('لا توجد أسئلة للتصدير.'); return; }
+      let txt = 'اختبار مولد من الدرس:\\n\\n';
+      Array.from(area.children).forEach((q,i)=>{
+        txt += (i+1)+'. ' + q.querySelector('div').innerText + '\\n';
+        const opts = q.querySelectorAll('input');
+        opts.forEach((opt,j)=>{ txt += '   ' + String.fromCharCode(65+j) + ') ' + opt.value + '\\n'; });
+        txt += '\\n';
+      });
+      // تنزيل كملف نصي
+      const blob = new Blob([txt], {type:'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'quiz.txt'; a.click(); URL.revokeObjectURL(url);
+    }
+
+    // مصحح إجابات بسيط: تشابه نصي
+    function gradeAnswer(){
+      const ref = document.getElementById('reference').value.trim();
+      const student = document.getElementById('student-answer').value.trim();
+      if(!ref || !student){ alert('أدخل الإجابة المرجعية وإجابة الطالب.'); return; }
+      const score = textSimilarityScore(ref, student);
+      const result = document.getElementById('grade-result');
+      result.innerHTML = '<div><strong>النتيجة:</strong> '+ (Math.round(score*100)) +'%</div>';
+      let feedback = '';
+      if(score>0.75) feedback = 'ممتاز — الإجابة متطابقة تقريبًا مع المرجع.';
+      else if(score>0.5) feedback = 'جيدة — يوجد نقاط صحيحة لكن ناقص بعض التفاصيل.';
+      else feedback = 'ضعيفة — حاول إعادة صياغة أو تضمين نقاط المرجع.';
+      result.innerHTML += '<div style="margin-top:6px;color:#555">'+feedback+'</div>';
+    }
+
+    function clearGrader(){
+      document.getElementById('reference').value='';
+      document.getElementById('student-answer').value='';
+      document.getElementById('grade-result').innerHTML='';
+    }
+
+    // دوال مساعدة عامة
+    function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+    function shuffleArray(arr){ return arr.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]); }
+
+    // قياس تشابه نصي بسيط: نسبة كلمات مشتركة مع وزن طولية + تسوية
+    function textSimilarityScore(a,b){
+      const na = normalizeText(a).split(/\s+/);
+      const nb = normalizeText(b).split(/\s+/);
+      if(na.length===0 || nb.length===0) return 0;
+      const setA = new Set(na);
+      let common = 0;
+      nb.forEach(w => { if(setA.has(w)) common++; });
+      const overlap = common / Math.max(na.length, nb.length);
+      // إضافة عامل طول الإجابة: إذا طول الطالب قريب من المرجع يعزز النتيجة
+      const lenFactor = 1 - Math.abs(na.length - nb.length) / Math.max(na.length, nb.length, 1);
+      // فاصل نهائي بين 0 و 1
+      return clamp((overlap * 0.7 + lenFactor * 0.3), 0, 1);
+    }
+    function normalizeText(s){
+      return s.toLowerCase()
+              .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()؟،«»"]/g,'')
+              .replace(/\s+/g,' ')
+              .trim();
+    }
+    function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+
+    // تحرير سريع للمحتوى
+    function editLessonPrompt(){
+      const cur = document.getElementById('lesson-content').innerText;
+      const newTxt = prompt('حرّرِ نص الدرس:', cur);
+      if(newTxt !== null) document.getElementById('lesson-content').innerText = newTxt;
+    }
+
+    // ابدأ العرض
+    // عرض رسالة ترحيب
+    // Already called via clearChat on init
+
+  </script>
+</body>
+</html>
